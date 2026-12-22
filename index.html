@@ -10,7 +10,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Đảng bộ xã Púng Luông">
 <meta property="og:title" content="Hệ thống theo dõi thu nộp đảng phí · Đảng bộ xã Púng Luông">
-<meta property="og:description" content="Theo dõi tiến độ thu nộp đảng phí của các chi bộ trực thuộc Đảng bộ xã Púng Luông.">
+<meta property="og:description" content="Theo dõi tiến độ thu nộp đảng phí của các chi bộ, đảng bộ trực thuộc Đảng bộ xã Púng Luông.">
 <meta property="og:url" content="https://laocai-cds.github.io/pungluong/">
 <meta property="og:image" content="https://laocai-cds.github.io/pungluong/og-image-v10.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -1053,7 +1053,7 @@ go();document.addEventListener('DOMContentLoaded',go);
       <div>
         <p class="eyebrow">Bảng điều hành · <span id="heroDate"></span></p>
         <h1>Tình hình thu nộp đảng phí</h1>
-        <p class="lede"><strong class="lede-name">Đảng bộ xã Púng Luông</strong> · tổng hợp từ các chi bộ trực thuộc</p>
+        <p class="lede"><strong class="lede-name">Đảng bộ xã Púng Luông</strong> · tổng hợp từ các chi bộ, đảng bộ trực thuộc</p>
         <p class="loadnote" id="loadNote" hidden></p>
         <div class="heroline" id="heroline"></div>
       </div>
@@ -2026,8 +2026,8 @@ function openReportDialog(){
   d.onclick=e=>{if(e.target===d||e.target.classList.contains('rptclose'))d.remove()};
   d.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{const k=$('#rptMonth').value,f=b.dataset.f,btns=d.querySelectorAll('[data-f]');let html;btns.forEach(x=>x.disabled=true);
     try{if(/^\d{4}$/.test(k)){const y=+k,want=[];for(let m=1;m<=12;m++){const kk=y+'-'+String(m).padStart(2,'0');if(kk<ck&&!msnap[kk])want.push(kk)}
-        if(want.length){toast('Đang tải số liệu các tháng năm '+y+'…');await Promise.all(want.map(loadMonthTab))}html=reportYearHTML(y)}
-      else{if(k!==ck&&!msnap[k]){toast('Đang tải số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+'…');if(!(await loadMonthTab(k))){toast('Chưa có số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+' (sheet “'+monthTab(k)+'”). Dùng nút API chọn tháng đó để lấy bổ sung.');return}}html=reportHTML(k)}}
+        if(want.length){toast('Đang tải số liệu các tháng năm '+y+'…');await Promise.all(want.map(loadMonthTab))}html=(window.tkYearDoc&&await tkYearDoc(y))||reportYearHTML(y)}
+      else{if(k!==ck&&!msnap[k]){toast('Đang tải số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+'…');if(!(await loadMonthTab(k))){toast('Chưa có số liệu tháng '+(+k.slice(5))+'/'+k.slice(0,4)+' (sheet “'+monthTab(k)+'”). Dùng nút API chọn tháng đó để lấy bổ sung.');return}}html=(window.tkMonthDoc&&await tkMonthDoc(k))||reportHTML(k)}}
     finally{btns.forEach(x=>x.disabled=false)}
     const base='bao-cao-dang-phi-pung-luong-'+k;
     if(f==='doc')downloadFile(base+'.doc','application/msword',html);
@@ -2037,7 +2037,7 @@ function openReportDialog(){
     d.remove()})}
 
 /* ===== Thông báo chạy ===== */
-const NT_CLOUD=true,NT_TAB='Thông báo',NT_DEF={msg:'Đề nghị các chi bộ nộp đảng phí đầy đủ, đúng hạn hằng tháng.',color:'#10104d',size:'13.5',speed:'90'};
+const NT_CLOUD=true,NT_TAB='Thông báo',NT_DEF={msg:'Đề nghị các chi bộ, đảng bộ cơ sở nộp đảng phí đầy đủ, đúng hạn hằng tháng.',color:'#10104d',size:'13.5',speed:'90'};
 let ntCfg={...NT_DEF};try{Object.assign(ntCfg,JSON.parse(localStorage.getItem('pl_notice')||'{}'))}catch(_){}
 function ntApply(){const t=$('#ntText');if(!t)return;t.textContent=ntCfg.msg||NT_DEF.msg;t.style.color=ntCfg.color;t.style.fontSize=ntCfg.size+'px';
   const w=$('#ntTrack').clientWidth||800;requestAnimationFrame(()=>{const len=t.scrollWidth+w;t.parentNode.style.setProperty('--nt-d',Math.max(12,len/(+ntCfg.speed||90))+'s');t.style.setProperty('--nt-d',Math.max(12,len/(+ntCfg.speed||90))+'s')})}
@@ -2338,7 +2338,7 @@ function apiBookmarklet(C){
       }
       const raw=R.raw,tC=performance.now(),j=null,list=C.max?R.list.slice(0,C.max):R.list;/* chỉ lấy C.max đơn vị đầu (số 1–33) */
       if(!list.length)throw new Error('API không trả đơn vị nào.');
-      if(list.some(x=>/tỉnh Lào Cai/i.test(String(x.tenDonVi||''))||String(x.tenDonVi||'').trim()===C.name))throw new Error('Dữ liệu KHÔNG phải của các chi bộ trực thuộc '+C.name+' (nhận '+list.length+' đơn vị, đầu tiên: '+(list[0]&&list[0].tenDonVi)+'). Đã dừng, chưa ghi vào Google Sheet.');
+      if(list.some(x=>/tỉnh Lào Cai/i.test(String(x.tenDonVi||''))||String(x.tenDonVi||'').trim()===C.name))throw new Error('Dữ liệu KHÔNG phải của các chi bộ/đảng bộ trực thuộc '+C.name+' (nhận '+list.length+' đơn vị, đầu tiên: '+(list[0]&&list[0].tenDonVi)+'). Đã dừng, chưa ghi vào Google Sheet.');
       const n=x=>Number(x)||0;
       const h1=['STT','Tên đơn vị','Đảng viên','','','','','Hồ sơ đảng phí','','','','Số tiền','',''];
       const h2=['','','Tổng sl đảng viên (1)','Số lượng ĐV sinh hoạt chính thức (2)','Số lượng ĐV sinh hoạt tạm thời (3)','Số lượng ĐV đã chuyển sinh hoạt đảng tạm thời (4)','Số lượng được miễn giảm ĐP (5)','Chưa duyệt (6)','Đã duyệt, chưa nộp (7)','Đã duyệt, đã nộp (8)','Số đảng viên chưa có hồ sơ (9)','Tổng tiền theo hồ sơ đã khai báo','Tổng tiền đã nộp','Tỷ lệ hoàn thành\n đảng phí thực tế'];
@@ -4002,6 +4002,6 @@ html body .podium .step .go{color:var(--cd)!important}
   el.title=h>6?'Dữ liệu đã cũ (trên 6 giờ)':h>2?'Dữ liệu chưa được làm mới trên 2 giờ':'Dữ liệu mới'}
  paint();setInterval(paint,5000)})();
 </script>
-<script src="tong-ket.js?v=20261222d"></script>
+<script src="tong-ket.js?v=20261222h"></script>
 </body>
 </html>
