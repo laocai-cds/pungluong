@@ -10,7 +10,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Đảng bộ xã Púng Luông">
 <meta property="og:title" content="Hệ thống theo dõi thu nộp đảng phí · Đảng bộ xã Púng Luông">
-<meta property="og:description" content="Theo dõi tiến độ thu nộp đảng phí của các chi bộ, đảng bộ trực thuộc Đảng bộ xã Púng Luông.">
+<meta property="og:description" content="Theo dõi tiến độ thu nộp đảng phí của các chi bộ trực thuộc Đảng bộ xã Púng Luông.">
 <meta property="og:url" content="https://laocai-cds.github.io/pungluong/">
 <meta property="og:image" content="https://laocai-cds.github.io/pungluong/og-image-v10.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -1053,7 +1053,7 @@ go();document.addEventListener('DOMContentLoaded',go);
       <div>
         <p class="eyebrow">Bảng điều hành · <span id="heroDate"></span></p>
         <h1>Tình hình thu nộp đảng phí</h1>
-        <p class="lede"><strong class="lede-name">Đảng bộ xã Púng Luông</strong> · tổng hợp từ các chi bộ, đảng bộ trực thuộc</p>
+        <p class="lede"><strong class="lede-name">Đảng bộ xã Púng Luông</strong> · tổng hợp từ các chi bộ trực thuộc</p>
         <p class="loadnote" id="loadNote" hidden></p>
         <div class="heroline" id="heroline"></div>
       </div>
@@ -1945,7 +1945,7 @@ function reportHTML(k){
   const topSet=new Set(top);const others=done.filter(r=>!topSet.has(r));
   const low=U.filter(r=>v(r,'due')>0&&v(r,'progress')<.5).sort((a,b)=>v(a,'progress')-v(b,'progress')||v(b,'due')-v(a,'due'));
   const zero=low.filter(r=>v(r,'paidCount')===0);
-  const rows1=[['Số đảng bộ, chi bộ trực thuộc',U.length],['Tổng số đảng viên',fm(T.members)],['Đảng viên miễn giảm',fm(T.exempt)],['Đảng viên phải nộp đảng phí',fm(T.due)],['Đảng viên đã nộp đảng phí',fm(T.paidCount)],['Tỷ lệ đảng viên đã nộp',pc(rate)],['Hồ sơ chưa duyệt',fm(T.pending)],['Đã duyệt, chưa nộp',fm(T.approved)],['Chưa có hồ sơ',fm(T.noRecord)],['Tổng tiền theo hồ sơ đã kê khai (đ)',fm(T.declared)],['Tổng tiền đã nộp (đ)',fm(T.paid)]];
+  const rows1=[['Số chi bộ trực thuộc',U.length],['Tổng số đảng viên',fm(T.members)],['Đảng viên miễn giảm',fm(T.exempt)],['Đảng viên phải nộp đảng phí',fm(T.due)],['Đảng viên đã nộp đảng phí',fm(T.paidCount)],['Tỷ lệ đảng viên đã nộp',pc(rate)],['Hồ sơ chưa duyệt',fm(T.pending)],['Đã duyệt, chưa nộp',fm(T.approved)],['Chưa có hồ sơ',fm(T.noRecord)],['Tổng tiền theo hồ sơ đã kê khai (đ)',fm(T.declared)],['Tổng tiền đã nộp (đ)',fm(T.paid)]];
   if(cur&&cur.has)rows1.push([`Số tiền thu trong tháng ${m}/${y} (đ)`,fm(cur.v)]);
   const list=a=>a.map(short).join(', ');
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo thu nộp đảng phí tháng ${m}/${y}</title><style>
@@ -1969,7 +1969,7 @@ tr{page-break-inside:avoid}
 <div class="top"><div class="l">ĐẢNG BỘ XÃ PÚNG LUÔNG<br>*</div><div class="r"><b>ĐẢNG CỘNG SẢN VIỆT NAM</b><i>Púng Luông, ${dateStr}</i></div></div>
 <div class="tt"><h1>BÁO CÁO</h1><h2>tình hình thu nộp đảng phí trên môi trường điện tử</h2><div>-----</div><div class="src">Nguồn số liệu: bảng theo dõi thu nộp đảng phí trên môi trường điện tử, ${U.length} đơn vị trực thuộc (kỳ báo cáo: tháng ${m}/${y})</div></div>
 <h3>I. Tình hình chung</h3>
-<p>Theo số liệu thu nộp đảng phí trên môi trường điện tử, Đảng bộ xã Púng Luông có ${U.length} đảng bộ, chi bộ trực thuộc với tổng số ${fm(T.members)} đảng viên; số đảng viên thuộc diện phải nộp đảng phí (đã trừ miễn giảm, chuyển sinh hoạt tạm thời) là ${fm(T.due)} đồng chí.</p>
+<p>Theo số liệu thu nộp đảng phí trên môi trường điện tử, Đảng bộ xã Púng Luông có ${U.length} chi bộ trực thuộc với tổng số ${fm(T.members)} đảng viên; số đảng viên thuộc diện phải nộp đảng phí (đã trừ miễn giảm, chuyển sinh hoạt tạm thời) là ${fm(T.due)} đồng chí.</p>
 <p>Đến nay có ${fm(T.paidCount)} đảng viên đã được duyệt hồ sơ và đã nộp đảng phí, đạt ${pc(rate)} số đảng viên phải nộp; tổng số tiền đã nộp ${fm(T.paid)} đồng/${fm(T.declared)} đồng theo hồ sơ đã kê khai. Còn ${fm(T.pending)} hồ sơ chưa duyệt, ${fm(T.approved)} đảng viên đã duyệt nhưng chưa nộp và ${fm(T.noRecord)} đảng viên chưa có hồ sơ.${cur&&cur.has?` Số tiền thu trong tháng ${m}/${y} là ${fm(cur.v)} đồng.`:''}</p>
 <p>Phân theo kết quả: ${done.length} đơn vị hoàn thành (100% đảng viên phải nộp đã nộp); ${doing.length} đơn vị đang thu; ${none.length} đơn vị chưa có đảng viên nộp đảng phí.</p>
 <div class="cap">Bảng 1. Một số chỉ tiêu chính</div>
@@ -1984,7 +1984,7 @@ ${others.length?`<p>Ngoài ra còn ${others.length} đơn vị khác cũng đã 
 <div class="cap">Bảng 3. Toàn bộ các đơn vị (đầy đủ thông tin)</div>
 <table class="unit-detail"><thead><tr><th style="width:3%">TT</th><th style="width:25%">Đơn vị</th><th style="width:5%">Tổng<br>ĐV</th><th style="width:5%">Miễn<br>giảm</th><th style="width:5%">Phải<br>nộp</th><th style="width:5%">Đã<br>nộp</th><th style="width:8%">Hồ sơ<br>chờ duyệt</th><th style="width:8%">Đã duyệt,<br>chưa nộp</th><th style="width:7%">Chưa có<br>hồ sơ</th><th style="width:6%">Tỷ lệ</th><th style="width:11%">Tiền kê khai<br>(đ)</th><th style="width:12%">Tiền đã nộp<br>(đ)</th></tr></thead><tbody>${U.map((r,i)=>'<tr><td class="c">'+(i+1)+'</td><td>'+esc(nm(r))+'</td><td class="c">'+fm(v(r,'members'))+'</td><td class="c">'+fm(v(r,'exempt'))+'</td><td class="c">'+fm(v(r,'due'))+'</td><td class="c">'+fm(v(r,'paidCount'))+'</td><td class="c">'+fm(v(r,'pending'))+'</td><td class="c">'+fm(v(r,'approved'))+'</td><td class="c">'+fm(v(r,'noRecord'))+'</td><td class="c">'+pc(v(r,'progress'))+'</td><td class="r">'+fm(v(r,'declared'))+'</td><td class="r">'+fm(v(r,'paid'))+'</td></tr>').join('')}</tbody></table>
 <h3>IV. Đề xuất, kiến nghị</h3>
-<p>Đề nghị các đảng bộ, chi bộ trực thuộc khẩn trương rà soát, hướng dẫn ${fm(T.noRecord)} đảng viên chưa có hồ sơ kê khai, duyệt ${fm(T.pending)} hồ sơ đang chờ và đôn đốc đảng viên nộp đảng phí trên môi trường điện tử ngay trong tháng ${m}/${y}.</p>
+<p>Đề nghị các chi bộ trực thuộc khẩn trương rà soát, hướng dẫn ${fm(T.noRecord)} đảng viên chưa có hồ sơ kê khai, duyệt ${fm(T.pending)} hồ sơ đang chờ và đôn đốc đảng viên nộp đảng phí trên môi trường điện tử ngay trong tháng ${m}/${y}.</p>
 ${zero.length?`<p>Đối với ${zero.length} đơn vị chưa có đảng viên nộp đảng phí, đề nghị bí thư cấp ủy trực tiếp chỉ đạo, báo cáo kết quả về Đảng ủy xã.</p>`:''}
 <div class="ft"><div class="nn"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các chi bộ trực thuộc;<br>- Lưu.</div><div class="sg">NGƯỜI LẬP BÁO CÁO</div></div>
 </body></html>`}
@@ -2012,7 +2012,7 @@ function reportYearHTML(y){/* báo cáo cả năm: tổng hợp các tháng + k�
   '<div class="tt"><h1>BÁO CÁO</h1><h2>tình hình thu nộp đảng phí năm '+y+'</h2><div>-----</div><div class="src">Nguồn số liệu: bảng theo dõi thu nộp đảng phí trên môi trường điện tử (kỳ báo cáo: năm '+y+(last?', từ tháng 1 đến hết tháng '+last:'')+')</div></div>'+
   '<h3>I. Tình hình chung</h3><p>'+(H.length?'Năm '+y+', Đảng bộ xã Púng Luông đã ghi nhận số liệu thu nộp đảng phí của '+H.length+' tháng; tổng số tiền đảng phí đã nộp từ đầu năm đến hết tháng '+last+' là '+fm(cum)+' đồng'+(best&&H.length>1?', trong đó tháng '+best.m+' thu cao nhất với '+fm(best.money)+' đồng':'')+'.':'Năm '+y+' chưa có số liệu thu nộp đảng phí.')+'</p>'+
   '<div class="cap">Bảng 1. Thu nộp đảng phí theo tháng năm '+y+'</div><table><thead><tr><th>Tháng</th><th>ĐV phải nộp</th><th>ĐV đã nộp</th><th>Tỷ lệ</th><th>Đã nộp trong kỳ (đ)</th><th>Lũy kế (đ)</th></tr></thead><tbody>'+t1+'<tr><td class="c"><b>Cả năm</b></td><td colspan="3"></td><td class="n"><b>'+fm(cum)+'</b></td><td></td></tr></tbody></table>'+
-  (UL.length?'<h3>II. Kết quả theo đơn vị</h3><p>Tổng hợp '+UL.length+' đảng bộ, chi bộ trực thuộc theo tổng số tiền đảng phí đã nộp trong năm; cột “Tháng hoàn thành” là số tháng đơn vị có 100% đảng viên phải nộp đã nộp trên số tháng có số liệu.</p><div class="cap">Bảng 2. Kết quả thu nộp theo đơn vị năm '+y+'</div><table><thead><tr><th style="width:40px">TT</th><th>Đơn vị</th><th>Tháng hoàn thành</th><th>Tiền đã nộp (đ)</th></tr></thead><tbody>'+t2+'</tbody></table>':'')+
+  (UL.length?'<h3>II. Kết quả theo đơn vị</h3><p>Tổng hợp '+UL.length+' chi bộ trực thuộc theo tổng số tiền đảng phí đã nộp trong năm; cột “Tháng hoàn thành” là số tháng đơn vị có 100% đảng viên phải nộp đã nộp trên số tháng có số liệu.</p><div class="cap">Bảng 2. Kết quả thu nộp theo đơn vị năm '+y+'</div><table><thead><tr><th style="width:40px">TT</th><th>Đơn vị</th><th>Tháng hoàn thành</th><th>Tiền đã nộp (đ)</th></tr></thead><tbody>'+t2+'</tbody></table>':'')+
   '<div class="ft"><div class="nn"><u>Nơi nhận:</u><br>- Thường trực Đảng ủy xã (b/c);<br>- Các chi bộ trực thuộc;<br>- Lưu.</div><div class="sg">NGƯỜI LẬP BÁO CÁO</div></div></body></html>'}
 function openReportDialog(){
   let d=$('#rptDlg');if(d)d.remove();
@@ -2037,7 +2037,7 @@ function openReportDialog(){
     d.remove()})}
 
 /* ===== Thông báo chạy ===== */
-const NT_CLOUD=true,NT_TAB='Thông báo',NT_DEF={msg:'Đề nghị các chi bộ, đảng bộ cơ sở nộp đảng phí đầy đủ, đúng hạn hằng tháng.',color:'#10104d',size:'13.5',speed:'90'};
+const NT_CLOUD=true,NT_TAB='Thông báo',NT_DEF={msg:'Đề nghị các chi bộ nộp đảng phí đầy đủ, đúng hạn hằng tháng.',color:'#10104d',size:'13.5',speed:'90'};
 let ntCfg={...NT_DEF};try{Object.assign(ntCfg,JSON.parse(localStorage.getItem('pl_notice')||'{}'))}catch(_){}
 function ntApply(){const t=$('#ntText');if(!t)return;t.textContent=ntCfg.msg||NT_DEF.msg;t.style.color=ntCfg.color;t.style.fontSize=ntCfg.size+'px';
   const w=$('#ntTrack').clientWidth||800;requestAnimationFrame(()=>{const len=t.scrollWidth+w;t.parentNode.style.setProperty('--nt-d',Math.max(12,len/(+ntCfg.speed||90))+'s');t.style.setProperty('--nt-d',Math.max(12,len/(+ntCfg.speed||90))+'s')})}
@@ -2338,7 +2338,7 @@ function apiBookmarklet(C){
       }
       const raw=R.raw,tC=performance.now(),j=null,list=C.max?R.list.slice(0,C.max):R.list;/* chỉ lấy C.max đơn vị đầu (số 1–33) */
       if(!list.length)throw new Error('API không trả đơn vị nào.');
-      if(list.some(x=>/tỉnh Lào Cai/i.test(String(x.tenDonVi||''))||String(x.tenDonVi||'').trim()===C.name))throw new Error('Dữ liệu KHÔNG phải của các chi bộ/đảng bộ trực thuộc '+C.name+' (nhận '+list.length+' đơn vị, đầu tiên: '+(list[0]&&list[0].tenDonVi)+'). Đã dừng, chưa ghi vào Google Sheet.');
+      if(list.some(x=>/tỉnh Lào Cai/i.test(String(x.tenDonVi||''))||String(x.tenDonVi||'').trim()===C.name))throw new Error('Dữ liệu KHÔNG phải của các chi bộ trực thuộc '+C.name+' (nhận '+list.length+' đơn vị, đầu tiên: '+(list[0]&&list[0].tenDonVi)+'). Đã dừng, chưa ghi vào Google Sheet.');
       const n=x=>Number(x)||0;
       const h1=['STT','Tên đơn vị','Đảng viên','','','','','Hồ sơ đảng phí','','','','Số tiền','',''];
       const h2=['','','Tổng sl đảng viên (1)','Số lượng ĐV sinh hoạt chính thức (2)','Số lượng ĐV sinh hoạt tạm thời (3)','Số lượng ĐV đã chuyển sinh hoạt đảng tạm thời (4)','Số lượng được miễn giảm ĐP (5)','Chưa duyệt (6)','Đã duyệt, chưa nộp (7)','Đã duyệt, đã nộp (8)','Số đảng viên chưa có hồ sơ (9)','Tổng tiền theo hồ sơ đã khai báo','Tổng tiền đã nộp','Tỷ lệ hoàn thành\n đảng phí thực tế'];
